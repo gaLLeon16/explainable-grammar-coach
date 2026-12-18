@@ -1,0 +1,1145 @@
+{
+  "num_sentences": 40,
+  "model_load_time_sec": 5.4199,
+  "total_inference_time_sec": 42.0475,
+  "avg_time_per_sentence_sec": 1.0512,
+  "exact_match_count": 31,
+  "exact_match_accuracy": 0.775,
+  "edit_level_metrics": {
+    "true_positives": 36,
+    "false_positives": 3,
+    "false_negatives": 8,
+    "edit_level_accuracy": 0.766,
+    "precision": 0.9231,
+    "recall": 0.8182,
+    "f1": 0.8675,
+    "f0_5": 0.9
+  },
+  "total_detected_edits": 39,
+  "tag_distribution": [
+    {
+      "tag": "R:VERB:TENSE",
+      "count": 7,
+      "percentage": 17.95
+    },
+    {
+      "tag": "R:VERB:SVA",
+      "count": 5,
+      "percentage": 12.82
+    },
+    {
+      "tag": "R:SPELL",
+      "count": 5,
+      "percentage": 12.82
+    },
+    {
+      "tag": "R:OTHER",
+      "count": 4,
+      "percentage": 10.26
+    },
+    {
+      "tag": "R:NOUN",
+      "count": 4,
+      "percentage": 10.26
+    },
+    {
+      "tag": "R:PREP",
+      "count": 3,
+      "percentage": 7.69
+    },
+    {
+      "tag": "R:ORTH",
+      "count": 2,
+      "percentage": 5.13
+    },
+    {
+      "tag": "R:DET",
+      "count": 2,
+      "percentage": 5.13
+    },
+    {
+      "tag": "M:VERB:FORM",
+      "count": 1,
+      "percentage": 2.56
+    },
+    {
+      "tag": "R:MORPH",
+      "count": 1,
+      "percentage": 2.56
+    },
+    {
+      "tag": "M:DET",
+      "count": 1,
+      "percentage": 2.56
+    },
+    {
+      "tag": "R:NOUN:NUM",
+      "count": 1,
+      "percentage": 2.56
+    },
+    {
+      "tag": "U:PREP",
+      "count": 1,
+      "percentage": 2.56
+    },
+    {
+      "tag": "M:PREP",
+      "count": 1,
+      "percentage": 2.56
+    },
+    {
+      "tag": "R:VERB:INFL",
+      "count": 1,
+      "percentage": 2.56
+    }
+  ],
+  "results": [
+    {
+      "id": 1,
+      "category": "tense",
+      "source": "yesterday i will go college",
+      "expected": "Yesterday I went to college.",
+      "predicted": "Yesterday I went to college.",
+      "exact_match": true,
+      "latency_sec": 1.0694,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "yesterday i",
+          "corrected": "Yesterday I",
+          "tag": "R:ORTH"
+        },
+        {
+          "original": "will go",
+          "corrected": "went",
+          "tag": "R:VERB:TENSE"
+        },
+        {
+          "original": "",
+          "corrected": "to",
+          "tag": "M:VERB:FORM"
+        },
+        {
+          "original": "college",
+          "corrected": "college.",
+          "tag": "R:OTHER"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "yesterday i",
+          "corrected": "Yesterday I",
+          "tag": "R:ORTH"
+        },
+        {
+          "original": "will go",
+          "corrected": "went",
+          "tag": "R:VERB:TENSE"
+        },
+        {
+          "original": "",
+          "corrected": "to",
+          "tag": "M:VERB:FORM"
+        },
+        {
+          "original": "college",
+          "corrected": "college.",
+          "tag": "R:OTHER"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "category": "tense",
+      "source": "Last week she will buy a phone.",
+      "expected": "Last week she bought a phone.",
+      "predicted": "Last week she bought a phone.",
+      "exact_match": true,
+      "latency_sec": 1.0624,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "will buy",
+          "corrected": "bought",
+          "tag": "R:VERB:TENSE"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "will buy",
+          "corrected": "bought",
+          "tag": "R:VERB:TENSE"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "category": "tense",
+      "source": "Yesterday I go to the store to buy milk.",
+      "expected": "Yesterday I went to the store to buy milk.",
+      "predicted": "Yesterday I went to the store to buy milk.",
+      "exact_match": true,
+      "latency_sec": 1.2122,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "go",
+          "corrected": "went",
+          "tag": "R:VERB:TENSE"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "go",
+          "corrected": "went",
+          "tag": "R:VERB:TENSE"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "category": "tense",
+      "source": "Two days ago he goes to work early.",
+      "expected": "Two days ago he went to work early.",
+      "predicted": "Two days ago, he went to work early.",
+      "exact_match": false,
+      "latency_sec": 1.1887,
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "ago",
+          "corrected": "ago,",
+          "tag": "R:OTHER"
+        },
+        {
+          "original": "goes",
+          "corrected": "went",
+          "tag": "R:VERB:TENSE"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "goes",
+          "corrected": "went",
+          "tag": "R:VERB:TENSE"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "category": "tense",
+      "source": "Last night they are very tired after the trip.",
+      "expected": "Last night they were very tired after the trip.",
+      "predicted": "Last night they were very tired after the trip.",
+      "exact_match": true,
+      "latency_sec": 1.1067,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "are",
+          "corrected": "were",
+          "tag": "R:VERB:TENSE"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "are",
+          "corrected": "were",
+          "tag": "R:VERB:TENSE"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "category": "tense",
+      "source": "Last month we see a great movie together.",
+      "expected": "Last month we saw a great movie together.",
+      "predicted": "Last month we saw a great movie together.",
+      "exact_match": true,
+      "latency_sec": 1.121,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "see",
+          "corrected": "saw",
+          "tag": "R:VERB:TENSE"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "see",
+          "corrected": "saw",
+          "tag": "R:VERB:TENSE"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "category": "tense",
+      "source": "Yesterday she does not finish her homework.",
+      "expected": "Yesterday she did not finish her homework.",
+      "predicted": "Yesterday she did not finish her homework.",
+      "exact_match": true,
+      "latency_sec": 0.9899,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "does",
+          "corrected": "did",
+          "tag": "R:VERB:TENSE"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "does",
+          "corrected": "did",
+          "tag": "R:VERB:TENSE"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "category": "sva",
+      "source": "He go to school every morning.",
+      "expected": "He goes to school every morning.",
+      "predicted": "He goes to school every morning.",
+      "exact_match": true,
+      "latency_sec": 0.805,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "go",
+          "corrected": "goes",
+          "tag": "R:VERB:SVA"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "go",
+          "corrected": "goes",
+          "tag": "R:VERB:SVA"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "category": "sva",
+      "source": "She have two brothers and one sister.",
+      "expected": "She has two brothers and one sister.",
+      "predicted": "She has two brothers and one sister.",
+      "exact_match": true,
+      "latency_sec": 0.9346,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "have",
+          "corrected": "has",
+          "tag": "R:VERB:SVA"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "have",
+          "corrected": "has",
+          "tag": "R:VERB:SVA"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "category": "sva",
+      "source": "The dogs barks loudly at strangers.",
+      "expected": "The dogs bark loudly at strangers.",
+      "predicted": "The dogs bark loudly at strangers.",
+      "exact_match": true,
+      "latency_sec": 1.1008,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "barks",
+          "corrected": "bark",
+          "tag": "R:MORPH"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "barks",
+          "corrected": "bark",
+          "tag": "R:MORPH"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "category": "sva",
+      "source": "Each of the students have a laptop.",
+      "expected": "Each of the students has a laptop.",
+      "predicted": "Each of the students have a laptop.",
+      "exact_match": false,
+      "latency_sec": 1.097,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "predicted_edits": [],
+      "gold_edits": [
+        {
+          "original": "have",
+          "corrected": "has",
+          "tag": "R:VERB:SVA"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "category": "sva",
+      "source": "Everyone in the room are waiting for the announcement.",
+      "expected": "Everyone in the room is waiting for the announcement.",
+      "predicted": "Everyone in the room is waiting for the announcement.",
+      "exact_match": true,
+      "latency_sec": 1.1252,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "are",
+          "corrected": "is",
+          "tag": "R:VERB:SVA"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "are",
+          "corrected": "is",
+          "tag": "R:VERB:SVA"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "category": "sva",
+      "source": "My brother and sister lives in Chicago.",
+      "expected": "My brother and sister live in Chicago.",
+      "predicted": "My brother and sister lives in Chicago.",
+      "exact_match": false,
+      "latency_sec": 0.8786,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "predicted_edits": [],
+      "gold_edits": [
+        {
+          "original": "lives",
+          "corrected": "live",
+          "tag": "R:VERB:SVA"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "category": "sva",
+      "source": "The quality of these apples are very good.",
+      "expected": "The quality of these apples is very good.",
+      "predicted": "The quality of these apples is very good.",
+      "exact_match": true,
+      "latency_sec": 0.9156,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "are",
+          "corrected": "is",
+          "tag": "R:VERB:SVA"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "are",
+          "corrected": "is",
+          "tag": "R:VERB:SVA"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "category": "determiner",
+      "source": "She adopted a orange cat from the shelter.",
+      "expected": "She adopted an orange cat from the shelter.",
+      "predicted": "She adopted an orange cat from the shelter.",
+      "exact_match": true,
+      "latency_sec": 1.078,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "a",
+          "corrected": "an",
+          "tag": "R:DET"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "a",
+          "corrected": "an",
+          "tag": "R:DET"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "category": "determiner",
+      "source": "He is an honest person who works at a university.",
+      "expected": "He is an honest person who works at a university.",
+      "predicted": "He is an honest person who works at a university.",
+      "exact_match": true,
+      "latency_sec": 1.2551,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [],
+      "gold_edits": []
+    },
+    {
+      "id": 17,
+      "category": "determiner",
+      "source": "I bought new laptop yesterday.",
+      "expected": "I bought a new laptop yesterday.",
+      "predicted": "I bought a new laptop yesterday.",
+      "exact_match": true,
+      "latency_sec": 0.8448,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "",
+          "corrected": "a",
+          "tag": "M:DET"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "",
+          "corrected": "a",
+          "tag": "M:DET"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "category": "determiner",
+      "source": "She gave me a good advice about the interview.",
+      "expected": "She gave me good advice about the interview.",
+      "predicted": "She gave me a good advice about the interview.",
+      "exact_match": false,
+      "latency_sec": 1.1286,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "predicted_edits": [],
+      "gold_edits": [
+        {
+          "original": "a",
+          "corrected": "",
+          "tag": "U:DET"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "category": "determiner",
+      "source": "We went to park near my house.",
+      "expected": "We went to the park near my house.",
+      "predicted": "We went to park near my house.",
+      "exact_match": false,
+      "latency_sec": 1.0039,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "predicted_edits": [],
+      "gold_edits": [
+        {
+          "original": "",
+          "corrected": "the",
+          "tag": "M:DET"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "category": "determiner",
+      "source": "These book on the table belongs to me.",
+      "expected": "This book on the table belongs to me.",
+      "predicted": "These books on the table belong to me.",
+      "exact_match": false,
+      "latency_sec": 0.998,
+      "tp": 0,
+      "fp": 2,
+      "fn": 1,
+      "predicted_edits": [
+        {
+          "original": "book",
+          "corrected": "books",
+          "tag": "R:NOUN:NUM"
+        },
+        {
+          "original": "belongs",
+          "corrected": "belong",
+          "tag": "R:VERB:SVA"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "These",
+          "corrected": "This",
+          "tag": "R:DET"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "category": "determiner",
+      "source": "He waited for a hour before the train arrived.",
+      "expected": "He waited for an hour before the train arrived.",
+      "predicted": "He waited for an hour before the train arrived.",
+      "exact_match": true,
+      "latency_sec": 1.3057,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "a",
+          "corrected": "an",
+          "tag": "R:DET"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "a",
+          "corrected": "an",
+          "tag": "R:DET"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "category": "preposition",
+      "source": "We need to discuss about the project deadline.",
+      "expected": "We need to discuss the project deadline.",
+      "predicted": "We need to discuss the project deadline.",
+      "exact_match": true,
+      "latency_sec": 1.1902,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "about",
+          "corrected": "",
+          "tag": "U:PREP"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "about",
+          "corrected": "",
+          "tag": "U:PREP"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "category": "preposition",
+      "source": "She is very interested on machine learning.",
+      "expected": "She is very interested in machine learning.",
+      "predicted": "She is very interested in machine learning.",
+      "exact_match": true,
+      "latency_sec": 0.9835,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "on",
+          "corrected": "in",
+          "tag": "R:PREP"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "on",
+          "corrected": "in",
+          "tag": "R:PREP"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "category": "preposition",
+      "source": "I like to listen music while studying.",
+      "expected": "I like to listen to music while studying.",
+      "predicted": "I like to listen to music while studying.",
+      "exact_match": true,
+      "latency_sec": 1.0206,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "",
+          "corrected": "to",
+          "tag": "M:PREP"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "",
+          "corrected": "to",
+          "tag": "M:PREP"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "category": "preposition",
+      "source": "They arrived to the airport two hours early.",
+      "expected": "They arrived at the airport two hours early.",
+      "predicted": "They arrived to the airport two hours early.",
+      "exact_match": false,
+      "latency_sec": 0.9683,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "predicted_edits": [],
+      "gold_edits": [
+        {
+          "original": "to",
+          "corrected": "at",
+          "tag": "R:PREP"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "category": "preposition",
+      "source": "He is good in solving math puzzles.",
+      "expected": "He is good at solving math puzzles.",
+      "predicted": "He is good at solving math puzzles.",
+      "exact_match": true,
+      "latency_sec": 0.9929,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "in",
+          "corrected": "at",
+          "tag": "R:PREP"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "in",
+          "corrected": "at",
+          "tag": "R:PREP"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "category": "preposition",
+      "source": "Our plan depends of the weather tomorrow.",
+      "expected": "Our plan depends on the weather tomorrow.",
+      "predicted": "Our plan depends on the weather tomorrow.",
+      "exact_match": true,
+      "latency_sec": 0.9388,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "of",
+          "corrected": "on",
+          "tag": "R:PREP"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "of",
+          "corrected": "on",
+          "tag": "R:PREP"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "category": "spelling",
+      "source": "She will recieve the award on Friday.",
+      "expected": "She will receive the award on Friday.",
+      "predicted": "She will receive the award on Friday.",
+      "exact_match": true,
+      "latency_sec": 1.0576,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "recieve",
+          "corrected": "receive",
+          "tag": "R:SPELL"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "recieve",
+          "corrected": "receive",
+          "tag": "R:SPELL"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "category": "spelling",
+      "source": "I will definately call you tonight.",
+      "expected": "I will definitely call you tonight.",
+      "predicted": "I will definitely call you tonight.",
+      "exact_match": true,
+      "latency_sec": 0.8817,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "definately",
+          "corrected": "definitely",
+          "tag": "R:SPELL"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "definately",
+          "corrected": "definitely",
+          "tag": "R:SPELL"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "category": "spelling",
+      "source": "Please seperate the files into two folders.",
+      "expected": "Please separate the files into two folders.",
+      "predicted": "Please separate the files into two folders.",
+      "exact_match": true,
+      "latency_sec": 1.1185,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "seperate",
+          "corrected": "separate",
+          "tag": "R:SPELL"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "seperate",
+          "corrected": "separate",
+          "tag": "R:SPELL"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "category": "spelling",
+      "source": "Her presentation was really excellant.",
+      "expected": "Her presentation was really excellent.",
+      "predicted": "Her presentation was really excellant.",
+      "exact_match": false,
+      "latency_sec": 0.8599,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "predicted_edits": [],
+      "gold_edits": [
+        {
+          "original": "excellant.",
+          "corrected": "excellent.",
+          "tag": "R:VERB"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "category": "spelling",
+      "source": "We should protect the enviroment for future generations.",
+      "expected": "We should protect the environment for future generations.",
+      "predicted": "We should protect the environment for future generations.",
+      "exact_match": true,
+      "latency_sec": 1.0563,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "enviroment",
+          "corrected": "environment",
+          "tag": "R:SPELL"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "enviroment",
+          "corrected": "environment",
+          "tag": "R:SPELL"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "category": "spelling",
+      "source": "The meeting occured earlier than expected.",
+      "expected": "The meeting occurred earlier than expected.",
+      "predicted": "The meeting occurred earlier than expected.",
+      "exact_match": true,
+      "latency_sec": 0.8668,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "occured",
+          "corrected": "occurred",
+          "tag": "R:VERB:INFL"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "occured",
+          "corrected": "occurred",
+          "tag": "R:VERB:INFL"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "category": "punctuation",
+      "source": "Its a great day for a walk in the park.",
+      "expected": "It's a great day for a walk in the park.",
+      "predicted": "It's a great day for a walk in the park.",
+      "exact_match": true,
+      "latency_sec": 1.5072,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "Its",
+          "corrected": "It's",
+          "tag": "R:OTHER"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "Its",
+          "corrected": "It's",
+          "tag": "R:OTHER"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "category": "punctuation",
+      "source": "However the results were better than we expected.",
+      "expected": "However, the results were better than we expected.",
+      "predicted": "However, the results were better than we expected.",
+      "exact_match": true,
+      "latency_sec": 1.1142,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "However",
+          "corrected": "However,",
+          "tag": "R:OTHER"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "However",
+          "corrected": "However,",
+          "tag": "R:OTHER"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "category": "punctuation",
+      "source": "She likes coffee but her brother prefers tea.",
+      "expected": "She likes coffee, but her brother prefers tea.",
+      "predicted": "She likes coffee, but her brother prefers tea.",
+      "exact_match": true,
+      "latency_sec": 1.215,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "coffee",
+          "corrected": "coffee,",
+          "tag": "R:NOUN"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "coffee",
+          "corrected": "coffee,",
+          "tag": "R:NOUN"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "category": "punctuation",
+      "source": "What time does the library close today",
+      "expected": "What time does the library close today?",
+      "predicted": "What time does the library close today?",
+      "exact_match": true,
+      "latency_sec": 0.9533,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "today",
+          "corrected": "today?",
+          "tag": "R:NOUN"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "today",
+          "corrected": "today?",
+          "tag": "R:NOUN"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "category": "punctuation",
+      "source": "the students finished their assignment on time",
+      "expected": "The students finished their assignment on time.",
+      "predicted": "The students finished their assignment on time.",
+      "exact_match": true,
+      "latency_sec": 0.8643,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "the",
+          "corrected": "The",
+          "tag": "R:ORTH"
+        },
+        {
+          "original": "time",
+          "corrected": "time.",
+          "tag": "R:NOUN"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "the",
+          "corrected": "The",
+          "tag": "R:ORTH"
+        },
+        {
+          "original": "time",
+          "corrected": "time.",
+          "tag": "R:NOUN"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "category": "punctuation",
+      "source": "I need to buy apples bananas and oranges.",
+      "expected": "I need to buy apples, bananas, and oranges.",
+      "predicted": "I need to buy apples, bananas and oranges.",
+      "exact_match": false,
+      "latency_sec": 1.1882,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "predicted_edits": [
+        {
+          "original": "apples",
+          "corrected": "apples,",
+          "tag": "R:NOUN"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "apples",
+          "corrected": "apples,",
+          "tag": "R:NOUN"
+        },
+        {
+          "original": "bananas",
+          "corrected": "bananas,",
+          "tag": "R:NOUN"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "category": "punctuation",
+      "source": "Dont forget to bring your notebook tomorrow.",
+      "expected": "Don't forget to bring your notebook tomorrow.",
+      "predicted": "Don't forget to bring your notebook tomorrow.",
+      "exact_match": true,
+      "latency_sec": 1.0489,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted_edits": [
+        {
+          "original": "Dont",
+          "corrected": "Don't",
+          "tag": "R:SPELL"
+        }
+      ],
+      "gold_edits": [
+        {
+          "original": "Dont",
+          "corrected": "Don't",
+          "tag": "R:SPELL"
+        }
+      ]
+    }
+  ]
+}
